@@ -4,6 +4,8 @@ import aboutMeJournalWebp800 from './journal.PNG';
 import aboutMeJournalWebp400 from './journal.PNG';
 // Profile images (shown when the journal is clicked)
 import profile1 from './Formal_Profile.jpg';
+// Dark-mode photo for the back of the flip card (web-sized copy of Formal_Profile_DarkMode.jpg)
+import profileDark from './Formal_Profile_DarkMode_card.jpg';
 const profile2 = profile1;
 const profile3 = profile1;
 import comingSoon from './coming_soon.svg';
@@ -25,6 +27,7 @@ export const mainAssets = {
   profile1,
   profile2,
   profile3,
+  profileDark,
   comingSoon,
   divider,
 };
@@ -37,6 +40,7 @@ export {
   profile1,
   profile2,
   profile3,
+  profileDark,
   comingSoon,
   divider,
 };

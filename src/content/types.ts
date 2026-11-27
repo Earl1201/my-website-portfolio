@@ -82,6 +82,7 @@ export type SiteContent = {
     handle: string;      // shown in the hero terminal, e.g. aebriam.lawas
     roles: string[];     // typewriter roles
     photo: string;
+    photoDark?: string;  // back of the flip card, shown in dark mode
     resumeUrl: string;
     previewTagline?: string;
   };

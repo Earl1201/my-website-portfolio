@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useContent } from '../../contexts/ContentContext';
 import ThemeSwitch from './ThemeSwitch';
+import { emailComposeUrl } from '../../lib/utils';
 
 export const NAV = [
   { id: 'about', label: 'About' },
@@ -88,7 +89,7 @@ const Sidebar = () => {
         <a className="nav-item" href={contact.facebook} target="_blank" rel="noreferrer">Facebook ↗</a>
       )}
       {contact.email && (
-        <a className="nav-item" href={`mailto:${contact.email}`}>Email ↗</a>
+        <a className="nav-item" href={emailComposeUrl(contact.email)} target="_blank" rel="noreferrer">Email ↗</a>
       )}
     </div>
   );

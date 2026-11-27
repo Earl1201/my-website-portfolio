@@ -21,6 +21,8 @@ const readSaved = (): ThemeChoice => {
   return 'system';
 };
 
+let themeFadeTimer: number | undefined; // removes the temporary .theme-fade class
+
 const systemDark = () => typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
 export const DarkModeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -50,11 +52,16 @@ export const DarkModeProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         /* ignore */
       }
     };
-    // soft crossfade using view transitions when the browser supports it
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    // Smooth colour fade across the site (CSS in index.css: html.theme-fade).
+    // Used instead of a view-transition crossfade so the flipping profile card doesn't ghost.
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (doc.startViewTransition && !reduce) doc.startViewTransition(apply);
-    else apply();
+    if (!reduce) {
+      const root = document.documentElement;
+      root.classList.add('theme-fade');
+      window.clearTimeout(themeFadeTimer);
+      themeFadeTimer = window.setTimeout(() => root.classList.remove('theme-fade'), 800);
+    }
+    apply();
   };
 
   const toggleDarkMode = () => setTheme(isDarkMode ? 'light' : 'dark');

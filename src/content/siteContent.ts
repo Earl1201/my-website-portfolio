@@ -7,7 +7,7 @@
    - GitHub repos: see github.config.json (no need to touch this file).
    ===================================================================== */
 import type { SiteContent } from './types';
-import { profile1 } from '../assets';
+import { profile1, profileDark } from '../assets';
 
 export const siteContent: SiteContent = {
   profile: {
@@ -17,6 +17,7 @@ export const siteContent: SiteContent = {
     handle: 'earl.brian',
     roles: ['Graduating BS Information Technology Student', 'Full-Stack Developer', 'Web Developer', 'AI-Powered Development'],
     photo: profile1,
+    photoDark: profileDark,
     resumeUrl: '/resume.html',
     // Line under your name on the link preview (Messenger / Facebook / LinkedIn) and in Google.
     // {role} = the first item in "roles" above, so changing that role updates the preview too.

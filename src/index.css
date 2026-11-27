@@ -132,6 +132,34 @@ body {
 .hero-photo { max-width: 15rem; }
 .hero-photo .frame { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r); border: 1px solid rgb(var(--g200)); background: rgb(var(--g100)); }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* ---------- flip profile card (ProfileCard.tsx) ---------- */
+.hero-photo .frame.profile-card { overflow: visible; border: 0; background: none; border-radius: 22px; perspective: 1200px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.profile-card.is-dragging { cursor: grabbing; }
+.profile-card:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 4px; }
+.profile-card-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.85s cubic-bezier(0.2, 0.75, 0.2, 1); will-change: transform; }
+.profile-card.is-dragging .profile-card-inner { transition: none; }
+.profile-card-face { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 14px 30px -12px rgb(0 0 0 / 0.28), 0 32px 60px -32px rgb(0 0 0 / 0.3); transition: box-shadow 0.7s ease; }
+.profile-card-face.front { background: #fff; }
+.profile-card-face.back { background: #000; transform: rotateY(180deg); }
+.profile-card-face img { pointer-events: none; }
+/* glossy sheen + hairline edge so it reads as a card */
+.profile-card-face::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, rgb(255 255 255 / 0) 35%, rgb(255 255 255 / 0.22) 48%, rgb(255 255 255 / 0) 62%);
+  background-size: 260% 100%; background-position: var(--sheen, 50%) 0; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+.dark .profile-card-face { box-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 18px 40px -14px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.07); }
+.profile-card-hint { margin-top: 0.75rem; text-align: center; font-family: var(--font-mono); font-size: 11.5px; color: rgb(var(--g400)); }
+@media (prefers-reduced-motion: reduce) { .profile-card-inner { transition: none; } }
+
+/* Smooth whole-site colour change while the theme switches (class added by DarkModeContext).
+   The profile card is left out so its flip animation keeps its own timing. */
+html.theme-fade, html.theme-fade body,
+html.theme-fade *:not(.profile-card, .profile-card *),
+html.theme-fade *:not(.profile-card, .profile-card *)::before,
+html.theme-fade *:not(.profile-card, .profile-card *)::after {
+  transition: background-color 0.7s ease, color 0.7s ease, border-color 0.7s ease, fill 0.7s ease, stroke 0.7s ease, box-shadow 0.7s ease !important;
+}
+
 .hero-photo .cap { display: flex; justify-content: space-between; margin-top: 0.5rem; font-family: var(--font-mono); font-size: 11.5px; color: rgb(var(--g400)); }
 
 .hero-kicker { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 12.5px; color: rgb(var(--g500)); }

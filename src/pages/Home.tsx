@@ -5,6 +5,8 @@ import Section, { fadeUp } from '../components/minimal/Section';
 import ProjectCarousel from '../components/minimal/ProjectCarousel';
 import GithubActivity from '../components/minimal/GithubActivity';
 import ContactForm from '../components/minimal/ContactForm';
+import ProfileCard from '../components/minimal/ProfileCard';
+import { emailComposeUrl } from '../lib/utils';
 
 // Set at build time (vite.config.ts), so it changes every time Vercel deploys a push.
 const LAST_UPDATED = new Date(__BUILD_DATE__).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
@@ -66,9 +68,13 @@ const Home = () => {
       <header id="about">
         <div className="hero">
           <div style={fadeUp(0).style} className="fade-up hero-photo">
-            <div className="frame">
-              <img src={profile.photo} alt={profile.name} />
-            </div>
+            {profile.photoDark ? (
+              <ProfileCard lightPhoto={profile.photo} darkPhoto={profile.photoDark} alt={profile.name} />
+            ) : (
+              <div className="frame">
+                <img src={profile.photo} alt={profile.name} />
+              </div>
+            )}
           </div>
 
           <div className="min-w-0">
@@ -110,7 +116,7 @@ const Home = () => {
             <a href={contact.facebook} target="_blank" rel="noreferrer" className="arrow-link lower" data-tour="facebook">Facebook <span className="arr">↗</span></a>
           )}
           {contact.email && (
-            <a href={`mailto:${contact.email}`} className="arrow-link lower" data-tour="email">Email <span className="arr">↗</span></a>
+            <a href={emailComposeUrl(contact.email)} target="_blank" rel="noreferrer" className="arrow-link lower" data-tour="email">Email <span className="arr">↗</span></a>
           )}
         </div>
 
@@ -239,7 +245,7 @@ const Home = () => {
         <div className="card mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="min-w-0">
             <div className="micro">Email</div>
-            <a href={`mailto:${contact.email}`} className="mail-big">{contact.email}</a>
+            <a href={emailComposeUrl(contact.email)} target="_blank" rel="noreferrer" className="mail-big">{contact.email}</a>
           </div>
           <button type="button" className="btn ghost shrink-0" onClick={copyEmail}>
             {copied ? 'Copied' : 'Copy address'}

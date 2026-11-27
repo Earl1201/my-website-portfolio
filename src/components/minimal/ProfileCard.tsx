@@ -1,0 +1,100 @@
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useDarkMode } from '../../contexts/DarkModeContext';
+
+type Props = {
+  lightPhoto: string; // front of the card (light mode)
+  darkPhoto: string;  // back of the card (dark mode)
+  alt: string;
+};
+
+const SWIPE_COMMIT_PX = 50; // drag further than this and the card flips + theme switches
+const TAP_MAX_PX = 6;       // less movement than this counts as a tap
+const DEG_PER_PX = 0.6;     // how fast the card turns while dragging
+
+/**
+ * Profile photo as a two-sided card, like flipping a bank card in a wallet app.
+ * Front = light-mode photo, back = dark-mode photo. Swiping (or tapping) flips it and
+ * switches the whole site's theme; the sidebar theme button flips it too.
+ */
+const ProfileCard = ({ lightPhoto, darkPhoto, alt }: Props) => {
+  const { isDarkMode, setTheme } = useDarkMode();
+
+  // Number of half-turns. Odd = showing the back (dark). Keeps growing/shrinking so the
+  // card always keeps turning in the direction it was swiped instead of spinning back.
+  const [halfTurns, setHalfTurns] = useState(isDarkMode ? 1 : 0);
+  const [dragPx, setDragPx] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStartX = useRef(0);
+
+  // Theme changed elsewhere (sidebar button / another tab): turn the card to match.
+  const showingBack = Math.abs(halfTurns) % 2 === 1;
+  if (showingBack !== isDarkMode && !isDragging) setHalfTurns(halfTurns + 1);
+
+  const flip = (direction: 1 | -1) => {
+    setHalfTurns(halfTurns + direction);
+    setTheme(isDarkMode ? 'light' : 'dark');
+  };
+
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragStartX.current = e.clientX;
+    setDragPx(0);
+    setIsDragging(true);
+  };
+
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    setDragPx(e.clientX - dragStartX.current);
+  };
+
+  const endDrag = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    setDragPx(0);
+    if (Math.abs(dragPx) >= SWIPE_COMMIT_PX) flip(dragPx > 0 ? 1 : -1);
+    else if (Math.abs(dragPx) <= TAP_MAX_PX) flip(1);
+    // in between: not far enough, the card springs back
+  };
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      flip(1);
+    }
+  };
+
+  // While dragging, the card follows the finger (capped at one half-turn either way)
+  const dragDeg = Math.max(-180, Math.min(180, dragPx * DEG_PER_PX));
+  const angle = halfTurns * 180 + dragDeg;
+  // Light sheen slides across the card as it turns
+  const sheen = `${50 - dragDeg / 3}%`;
+
+  return (
+    <>
+      <div
+        className={`frame profile-card${isDragging ? ' is-dragging' : ''}`}
+        role="button"
+        tabIndex={0}
+        aria-label={`Profile photo of ${alt}. Swipe or press Enter to switch to ${isDarkMode ? 'light' : 'dark'} mode.`}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onKeyDown={onKeyDown}
+      >
+        <div className="profile-card-inner" style={{ transform: `rotateY(${angle}deg)`, ['--sheen' as string]: sheen }}>
+          <div className="profile-card-face front">
+            <img src={lightPhoto} alt={isDarkMode ? '' : alt} draggable={false} />
+          </div>
+          <div className="profile-card-face back">
+            <img src={darkPhoto} alt={isDarkMode ? alt : ''} draggable={false} />
+          </div>
+        </div>
+      </div>
+      <div className="profile-card-hint" aria-hidden="true">← swipe to flip →</div>
+    </>
+  );
+};
+
+export default ProfileCard;

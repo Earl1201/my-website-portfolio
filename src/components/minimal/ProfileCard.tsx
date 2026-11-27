@@ -9,34 +9,18 @@ type Props = {
   label: string;      // small text at the top, e.g. "UCLM · BSIT"
 };
 
-/** Small gold card-chip graphic (decorative). */
-const CardChip = () => (
-  <svg className="pc-chip" viewBox="0 0 26 20" aria-hidden="true">
-    <defs>
-      <linearGradient id="pc-chip-gold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#f3dc9a" />
-        <stop offset="0.5" stopColor="#c9a24e" />
-        <stop offset="1" stopColor="#ecd08a" />
-      </linearGradient>
-    </defs>
-    <rect x="0.5" y="0.5" width="25" height="19" rx="4" fill="url(#pc-chip-gold)" stroke="#a8843a" strokeWidth="0.6" />
-    <path d="M0.5 7h7M0.5 13h7M18.5 7h7M18.5 13h7M7.5 3.5v13M18.5 3.5v13M7.5 10h11" stroke="#9c7a32" strokeWidth="0.7" fill="none" />
-  </svg>
-);
-
-/** Everything printed on one side of the card (decorative: the card's aria-label already has the name). */
-const CardPrint = ({ name, role, label }: { name: string; role: string; label: string }) => (
+/** One side of the ID card: photo on top, plain info panel below (no effects). */
+const CardSide = ({ photo, photoAlt, name, role, label }: { photo: string; photoAlt: string; name: string; role: string; label: string }) => (
   <>
-    <span className="pc-sheen" aria-hidden="true" />
-    <div className="pc-top" aria-hidden="true">
-      <span className="pc-label">{label}</span>
-      <CardChip />
+    <div className="pc-photo">
+      <img src={photo} alt={photoAlt} draggable={false} />
     </div>
-    <div className="pc-strip" aria-hidden="true">
+    {/* decorative: the card's aria-label already says who this is */}
+    <div className="pc-info" aria-hidden="true">
+      <span className="pc-label">{label}</span>
       <span className="pc-name">{name}</span>
       <span className="pc-role">{role}</span>
     </div>
-    <span className="pc-edge" aria-hidden="true" />
   </>
 );
 
@@ -100,8 +84,6 @@ const ProfileCard = ({ lightPhoto, darkPhoto, alt, role, label }: Props) => {
   // While dragging, the card follows the finger (capped at one half-turn either way)
   const dragDeg = Math.max(-180, Math.min(180, dragPx * DEG_PER_PX));
   const angle = halfTurns * 180 + dragDeg;
-  // Light sheen slides across the card as it turns
-  const sheen = `${50 - dragDeg / 3}%`;
 
   return (
     <>
@@ -116,14 +98,12 @@ const ProfileCard = ({ lightPhoto, darkPhoto, alt, role, label }: Props) => {
         onPointerCancel={endDrag}
         onKeyDown={onKeyDown}
       >
-        <div className="profile-card-inner" style={{ transform: `rotateY(${angle}deg)`, ['--sheen' as string]: sheen }}>
+        <div className="profile-card-inner" style={{ transform: `rotateY(${angle}deg)` }}>
           <div className="profile-card-face front">
-            <img src={lightPhoto} alt={isDarkMode ? '' : alt} draggable={false} />
-            <CardPrint name={alt} role={role} label={label} />
+            <CardSide photo={lightPhoto} photoAlt={isDarkMode ? '' : alt} name={alt} role={role} label={label} />
           </div>
           <div className="profile-card-face back">
-            <img src={darkPhoto} alt={isDarkMode ? alt : ''} draggable={false} />
-            <CardPrint name={alt} role={role} label={label} />
+            <CardSide photo={darkPhoto} photoAlt={isDarkMode ? alt : ''} name={alt} role={role} label={label} />
           </div>
         </div>
       </div>

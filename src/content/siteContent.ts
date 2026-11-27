@@ -120,6 +120,29 @@ export const siteContent: SiteContent = {
       image: '/projects/sunpick.jpg',
     },
     {
+      slug: 'satin-fuzz-flora',
+      title: 'SatinFuzz Flora',
+      kind: 'Web app',
+      year: '2026',
+      summary: 'Online ordering site for a small business selling handcrafted fuzzy wire and satin ribbon bouquets.',
+      icon: '',
+      technologies: ['Google Apps Script', 'JavaScript', 'HTML / CSS'],
+      githubUrl: 'https://github.com/Earl1201/satinfuzz-flora-appscript',
+      overview: [
+        'SatinFuzz Flora is the online shop for a small business that makes handcrafted fuzzy wire and satin ribbon bouquets. Customers pick flowers, mix from several categories and place an order.',
+        'Orders can be tracked afterwards, and the site shows reviews, business info and a link to the Facebook page.',
+      ],
+      features: [
+        { title: 'Flower Catalog', description: 'Categories of bouquets with search, price filter and +/− quantity per flower.', icon: 'message' },
+        { title: 'Most Ordered', description: 'Popular picks with live order counts at the top of the catalog.', icon: 'gauge' },
+        { title: 'Order Tracking & Reviews', description: 'Customers track their order and read reviews from other buyers.', icon: 'message' },
+        { title: 'Dark & Senior Mode', description: 'A dark theme and a larger, easier-to-read senior mode.', icon: 'gauge' },
+      ],
+      highlights: ['Live business site used by real customers.'],
+      preview: { liveUrl: 'https://script.google.com/macros/s/AKfycbzFuca83ASPHV5W-0oAlw8BxvA0-qX6jwtUrzYjdVElJR3cDw1OQzEISD-TQi_qnPtv/exec', video: '', images: [] },
+      image: '/projects/satinfuzz-flora.jpg', // hand-made screenshot (not auto-retaken)
+    },
+    {
       slug: 'home-expense-tracker',
       title: 'Home Expense Tracker',
       kind: 'Web app',

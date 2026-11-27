@@ -25,27 +25,6 @@
     "defaultBranch": "main"
   },
   {
-    "name": "satinfuzz-flora-appscript",
-    "description": "",
-    "htmlUrl": "https://github.com/Earl1201/satinfuzz-flora-appscript",
-    "homepage": "",
-    "topics": [],
-    "stars": 0,
-    "pushedAt": "2026-04-28T01:44:42Z",
-    "languages": [
-      {
-        "name": "HTML",
-        "pct": 88.7
-      },
-      {
-        "name": "JavaScript",
-        "pct": 11.3
-      }
-    ],
-    "fullName": "Earl1201/satinfuzz-flora-appscript",
-    "defaultBranch": "main"
-  },
-  {
     "name": "notetaker-ai",
     "description": "",
     "htmlUrl": "https://github.com/Earl1201/notetaker-ai",
@@ -68,35 +47,6 @@
       }
     ],
     "fullName": "Earl1201/notetaker-ai",
-    "defaultBranch": "main"
-  },
-  {
-    "name": "Baclohan_Ponce-Ecommerce",
-    "description": "",
-    "htmlUrl": "https://github.com/Earl1201/Baclohan_Ponce-Ecommerce",
-    "homepage": "",
-    "topics": [],
-    "stars": 0,
-    "pushedAt": "2025-11-27T14:28:15Z",
-    "languages": [
-      {
-        "name": "PHP",
-        "pct": 54.1
-      },
-      {
-        "name": "Blade",
-        "pct": 45.5
-      },
-      {
-        "name": "JavaScript",
-        "pct": 0.4
-      },
-      {
-        "name": "CSS",
-        "pct": 0
-      }
-    ],
-    "fullName": "Earl1201/Baclohan_Ponce-Ecommerce",
     "defaultBranch": "main"
   }
 ]

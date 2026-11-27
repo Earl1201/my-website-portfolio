@@ -252,17 +252,12 @@ const Home = () => {
           </button>
         </div>
         <ContactForm fallbackEmail={contact.email} />
-        <div className="list mt-6">
-          {contact.phone && (
+        {/* GitHub / Facebook rows removed: already linked in the intro and the sidebar */}
+        {contact.phone && (
+          <div className="list mt-6">
             <div className="list-row"><span className="k">Phone</span><a href={`tel:${contact.phone.replace(/\s+/g, '')}`} className="link">{contact.phone}</a></div>
-          )}
-          {contact.github && (
-            <div className="list-row"><span className="k">GitHub</span><a href={contact.github} target="_blank" rel="noreferrer" className="link">{contact.github.replace(/^https?:\/\/(www\.)?/, '')}</a></div>
-          )}
-          {contact.facebook && (
-            <div className="list-row"><span className="k">Facebook</span><a href={contact.facebook} target="_blank" rel="noreferrer" className="link">{contact.facebook.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') || 'Facebook'}</a></div>
-          )}
-        </div>
+          </div>
+        )}
       </Section>
 
       <footer className="mt-24 pt-6 border-t border-[rgb(var(--g200))] flex flex-wrap justify-between gap-2">

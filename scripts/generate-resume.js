@@ -109,11 +109,11 @@ const doc = new Document({
       // ── PROFESSIONAL SUMMARY ──
       sectionTitle('Professional Summary'),
       bodyText(
-        'Motivated 3rd-year BS Information Technology student with hands-on experience designing and deploying ' +
+        'Motivated graduating 4th-year BS Information Technology student with hands-on experience designing and deploying ' +
         'full-stack web applications. Passionate about the intersection of AI and web development — leveraging ' +
         'large language models and intelligent tooling to build smarter, more impactful digital products. ' +
         'Proven ability to deliver complete projects from concept to production, with a strong eye for clean UI ' +
-        'and user-centered design. Currently seeking internship opportunities to apply technical skills in a ' +
+        'and user-centered design. Currently seeking an internship or OJT placement to apply technical skills in a ' +
         'professional setting.'
       ),
 
@@ -134,7 +134,7 @@ const doc = new Document({
       sectionTitle('Education'),
       entryRow('Bachelor of Science in Information Technology', '2023 – Present'),
       subLine('University of Cebu Lapu-Lapu and Mandaue (UCLM)  ·  Mandaue City, Cebu'),
-      bodyText('3rd Year Standing  ·  Working Scholar — Senior High School Department'),
+      bodyText('4th Year Standing (Graduating)  ·  Working Scholar — Senior High School Department'),
 
       // ── AWARDS ──
       sectionTitle('Awards & Recognition'),

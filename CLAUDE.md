@@ -5,25 +5,25 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev        # Start local dev server (Vite HMR)
-npm run build      # Build to dist/
+npm run dev        # Local dev server (Vite HMR). /api/* functions only run on Vercel.
+npm run build      # Fetch GitHub snapshot + make link-preview image + type-check + build to dist/
 npm run preview    # Preview the production build locally
 npm run lint       # Run ESLint
-npm run deploy     # Build + deploy to GitHub Pages via gh-pages
+npm run shots      # Retake project card screenshots (needs Playwright browsers)
 ```
 
 ## Architecture
 
-Single-page React portfolio deployed to GitHub Pages at `https://earl1201.github.io/my-website-portfolio/`.
+React + TypeScript + Tailwind portfolio (based on Ebeb123/Aebriam-Portfolio, used with permission), hosted on Vercel at `https://my-website-portfolio-gamma-green.vercel.app/`.
 
-**Entry point**: `index.html` → `src/main.jsx` → `src/App.jsx`
-
-**Key architectural decisions:**
-
-- The entire site lives in one component: `src/App.jsx`. There is no routing or component decomposition.
-- All styles are defined as inline JavaScript objects in a single `S` object at the top of `App.jsx`. There are no CSS utility classes or CSS modules — add new styles to that object, not to `App.css` or `index.css`.
-- The contact form uses [EmailJS](https://www.emailjs.com/) (`@emailjs/browser`) with credentials stored directly in `App.jsx` (service ID `service_gtshhgc`, template ID `template_n19pzpb`). These are public-facing EmailJS IDs, not secret keys.
-- Vite base path is set to `/my-website-portfolio/` in `vite.config.js` — required for GitHub Pages subdirectory routing. Do not change this.
+- **Content**: almost everything comes from `src/content/siteContent.ts`. Edit content there, not in components.
+- **GitHub projects**: public repos of `Earl1201` with the `portfolio` topic appear automatically (`src/lib/github.ts`; config in `src/content/github.config.json`; build-time snapshot via `scripts/fetch-github.mjs`).
+- **Serverless**: `api/github.js` (repo stats) and `api/credly.js` (Credly badges) are Vercel functions.
+- **Screenshots**: `.github/workflows/project-shots.yml` runs `scripts/snap-projects.mjs` hourly and commits new images, so `git pull` before pushing.
+- **Contact form**: EmailJS in `src/components/minimal/ContactForm.tsx`; IDs come from `VITE_EMAILJS_*` env vars (`.env` locally, Vercel env vars in production). The CSP in `vercel.json` must allow any new external host the browser calls.
+- **Styles**: design tokens and classes in `src/index.css`; Tailwind utilities in components.
+- **Routing**: React Router; `vercel.json` rewrites non-`/api` paths to `index.html`. Base path is `/`.
+- See `HOW_TO_EDIT.md` for the day-to-day editing guide.
 
 ## Code Style Rules
 
@@ -41,4 +41,4 @@ Single-page React portfolio deployed to GitHub Pages at `https://earl1201.github
 
 ## Deployment
 
-`npm run deploy` runs `predeploy` (build) then pushes `dist/` to the `gh-pages` branch via the `gh-pages` CLI. The site is live within ~1 minute of deployment.
+Pushing to `main` on GitHub makes Vercel build and deploy automatically (~1 minute).

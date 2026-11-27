@@ -1,0 +1,35 @@
+{
+  "username": "Earl1201",
+  "topic": "portfolio",
+  "position": "after",
+  "showTopics": true,
+  "order": [
+    "my-react-app",
+    "notetaker-ai",
+    "satinfuzz-flora-appscript",
+    "my-website-portfolio"
+  ],
+  "overrides": {
+    "my-react-app": {
+      "title": "NeighborHub",
+      "description": "A local community marketplace where neighbors buy and sell items, offer services, message each other and place orders. Includes an admin dashboard with analytics.",
+      "slug": "neighborhub"
+    },
+    "notetaker-ai": {
+      "title": "NoteTaker AI",
+      "slug": "notetaker-ai"
+    },
+    "satinfuzz-flora-appscript": {
+      "title": "Satin Fuzz Flora",
+      "description": "Business website for a local plant and flower shop, with a product catalog and order management.",
+      "slug": "satin-fuzz-flora",
+      "shotUrl": "http://satinfuzzflora.store/"
+    },
+    "my-website-portfolio": {
+      "title": "Personal Portfolio",
+      "description": "This site. Projects update on their own from GitHub repos tagged \"portfolio\".",
+      "slug": "portfolio",
+      "autoShot": false
+    }
+  }
+}

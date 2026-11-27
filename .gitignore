@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables (secrets / per-machine settings)
+.env
+.env.*
+!.env.example
+
+# TypeScript build info
+*.tsbuildinfo

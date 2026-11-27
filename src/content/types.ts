@@ -89,6 +89,7 @@ export type SiteContent = {
     roles: string[];     // typewriter roles
     photo: string;
     photoDark?: string;  // back of the flip card, shown in dark mode
+    cardLabel?: string;  // small text at the top of the profile card, e.g. "UCLM · BSIT"
     resumeUrl: string;
     previewTagline?: string;
   };

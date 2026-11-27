@@ -18,6 +18,7 @@ export const siteContent: SiteContent = {
     roles: ['Graduating BS Information Technology Student', 'Full-Stack Developer', 'Web Developer', 'AI-Powered Development'],
     photo: profile1,
     photoDark: profileDark,
+    cardLabel: 'UCLM · BSIT',
     resumeUrl: '/resume.html',
     // Line under your name on the link preview (Messenger / Facebook / LinkedIn) and in Google.
     // {role} = the first item in "roles" above, so changing that role updates the preview too.

@@ -69,7 +69,13 @@ const Home = () => {
         <div className="hero">
           <div style={fadeUp(0).style} className="fade-up hero-photo">
             {profile.photoDark ? (
-              <ProfileCard lightPhoto={profile.photo} darkPhoto={profile.photoDark} alt={profile.name} />
+              <ProfileCard
+                lightPhoto={profile.photo}
+                darkPhoto={profile.photoDark}
+                alt={profile.name}
+                role={profile.roles[1] ?? profile.roles[0]}
+                label={profile.cardLabel ?? about.org}
+              />
             ) : (
               <div className="frame">
                 <img src={profile.photo} alt={profile.name} />

@@ -31,7 +31,8 @@ const DEG_PER_PX = 0.6;     // how fast the card turns while dragging
 /**
  * Profile photo as a two-sided card, like flipping a bank card in a wallet app.
  * Front = light-mode photo, back = dark-mode photo. Swiping (or tapping) flips it and
- * switches the whole site's theme; the sidebar theme button flips it too.
+ * switches the whole site's theme. The sidebar theme button doesn't flip it: the card
+ * jumps to the new side underneath and the old side fades out on top (a crossfade).
  */
 const ProfileCard = ({ lightPhoto, darkPhoto, alt, role, label }: Props) => {
   const { isDarkMode, setTheme } = useDarkMode();
@@ -43,11 +44,21 @@ const ProfileCard = ({ lightPhoto, darkPhoto, alt, role, label }: Props) => {
   const [isDragging, setIsDragging] = useState(false);
   const dragStartX = useRef(0);
 
-  // Theme changed elsewhere (sidebar button / another tab): turn the card to match.
+  // Crossfade state: which side is fading out, and a counter so a new fade restarts the animation.
+  const [fadingFrom, setFadingFrom] = useState<'light' | 'dark' | null>(null);
+  const [fadeCount, setFadeCount] = useState(0);
+
+  // Theme changed elsewhere (sidebar button / another tab): switch sides without turning,
+  // and fade the old side out on top.
   const showingBack = Math.abs(halfTurns) % 2 === 1;
-  if (showingBack !== isDarkMode && !isDragging) setHalfTurns(halfTurns + 1);
+  if (showingBack !== isDarkMode && !isDragging) {
+    setHalfTurns(halfTurns + 1);
+    setFadingFrom(showingBack ? 'dark' : 'light');
+    setFadeCount(fadeCount + 1);
+  }
 
   const flip = (direction: 1 | -1) => {
+    setFadingFrom(null); // a swipe during a fade cancels the fade and flips as usual
     setHalfTurns(halfTurns + direction);
     setTheme(isDarkMode ? 'light' : 'dark');
   };
@@ -88,7 +99,7 @@ const ProfileCard = ({ lightPhoto, darkPhoto, alt, role, label }: Props) => {
   return (
     <>
       <div
-        className={`frame profile-card${isDragging ? ' is-dragging' : ''}`}
+        className={`frame profile-card${isDragging ? ' is-dragging' : ''}${fadingFrom ? ' is-fading' : ''}`}
         role="button"
         tabIndex={0}
         aria-label={`Profile photo of ${alt}. Swipe or press Enter to switch to ${isDarkMode ? 'light' : 'dark'} mode.`}
@@ -106,6 +117,17 @@ const ProfileCard = ({ lightPhoto, darkPhoto, alt, role, label }: Props) => {
             <CardSide photo={darkPhoto} photoAlt={isDarkMode ? alt : ''} name={alt} role={role} label={label} />
           </div>
         </div>
+        {fadingFrom && (
+          // Flat copy of the old side, laid over the card, fading away (index.css: .profile-card-fade)
+          <div
+            key={fadeCount}
+            className={`profile-card-face profile-card-fade ${fadingFrom === 'dark' ? 'back' : 'front'}`}
+            aria-hidden="true"
+            onAnimationEnd={() => setFadingFrom(null)}
+          >
+            <CardSide photo={fadingFrom === 'dark' ? darkPhoto : lightPhoto} photoAlt="" name={alt} role={role} label={label} />
+          </div>
+        )}
       </div>
       <div className="profile-card-hint" aria-hidden="true">← swipe to flip →</div>
     </>

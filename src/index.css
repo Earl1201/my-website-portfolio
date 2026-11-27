@@ -154,7 +154,12 @@ body {
 .pc-name { font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
 .pc-role { font-size: 12px; opacity: 0.65; }
 .profile-card-hint { margin-top: 0.75rem; text-align: center; font-family: var(--font-mono); font-size: 11.5px; color: rgb(var(--g400)); }
-@media (prefers-reduced-motion: reduce) { .profile-card-inner { transition: none; } }
+/* Theme button: the card jumps to the new side (no turn) while a flat copy of the old side fades out on top */
+.profile-card.is-fading .profile-card-inner { transition: none; }
+.profile-card-fade { z-index: 1; transform: none; pointer-events: none; animation: pc-fade-out 0.8s ease forwards; }
+.profile-card-face.back.profile-card-fade { transform: none; }
+@keyframes pc-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .profile-card-inner { transition: none; } .profile-card-fade { animation-duration: 0.01s; } }
 
 /* "Skip animation": not-yet-drawn parts fade in (class added by SwarmBuild settle()).
    Opacity + blur only, so elements that use transforms (carousel, card) don't jump. */

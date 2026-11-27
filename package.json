@@ -12,7 +12,6 @@
     "shots": "node scripts/snap-projects.mjs"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/ibm-plex-sans": "^5.3.0",
     "@radix-ui/react-slot": "^1.2.3",

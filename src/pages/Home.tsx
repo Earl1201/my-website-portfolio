@@ -4,7 +4,7 @@ import { useContent } from '../contexts/ContentContext';
 import Section, { fadeUp } from '../components/minimal/Section';
 import ProjectCarousel from '../components/minimal/ProjectCarousel';
 import GithubActivity from '../components/minimal/GithubActivity';
-import ContactForm from '../components/minimal/ContactForm';
+import HoverPillRow from '../components/minimal/HoverPillRow';
 import ProfileCard from '../components/minimal/ProfileCard';
 import { emailComposeUrl } from '../lib/utils';
 
@@ -108,7 +108,7 @@ const Home = () => {
           ))}
         </div>
 
-        <div style={fadeUp(5).style} className="fade-up mt-6 flex flex-wrap items-center gap-x-6 gap-y-3" data-tour="socials">
+        <HoverPillRow style={fadeUp(5).style} className="fade-up mt-6 flex flex-wrap items-center gap-y-3" data-tour="socials">
           {profile.resumeUrl && (
             <a href={profile.resumeUrl} target="_blank" rel="noreferrer" className="btn" data-tour="resume">Resume ↗</a>
           )}
@@ -124,7 +124,7 @@ const Home = () => {
           {contact.email && (
             <a href={emailComposeUrl(contact.email)} target="_blank" rel="noreferrer" className="arrow-link lower" data-tour="email">Email <span className="arr">↗</span></a>
           )}
-        </div>
+        </HoverPillRow>
 
         {about.fields.length > 0 && (
           <dl style={fadeUp(5).style} className="fade-up facts">
@@ -248,16 +248,20 @@ const Home = () => {
       {/* ---------- contact ---------- */}
       <Section id="contact" title="Contact">
         <p className="contact-line">{contact.tagline}</p>
-        <div className="card mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* flex-wrap: the buttons drop below the address when they don't fit beside it */}
+        <div className="card mt-6 flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0">
             <div className="micro">Email</div>
             <a href={emailComposeUrl(contact.email)} target="_blank" rel="noreferrer" className="mail-big">{contact.email}</a>
           </div>
-          <button type="button" className="btn ghost shrink-0" onClick={copyEmail}>
-            {copied ? 'Copied' : 'Copy address'}
-          </button>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <button type="button" className="btn ghost" onClick={copyEmail}>
+              {copied ? 'Copied' : 'Copy address'}
+            </button>
+            {/* same as the "Email ↗" link in the intro: opens Gmail compose */}
+            <a href={emailComposeUrl(contact.email)} target="_blank" rel="noreferrer" className="btn">Send email ↗</a>
+          </div>
         </div>
-        <ContactForm fallbackEmail={contact.email} />
         {/* GitHub / Facebook rows removed: already linked in the intro and the sidebar */}
         {contact.phone && (
           <div className="list mt-6">

@@ -213,6 +213,19 @@ html.theme-fade *:not(.profile-card, .profile-card *)::after {
 .btn.ghost { background: transparent; color: rgb(var(--ink)); border-color: rgb(var(--g300)); }
 .btn.ghost:hover { border-color: rgb(var(--ink)); opacity: 1; }
 
+/* Intro link row: the black fill slides to whichever link you hover (HoverPillRow.tsx).
+   Every link gets the button's padding so the fill fits it like a button. */
+.pill-row { position: relative; }
+.pill-row > a { position: relative; z-index: 1; padding: 0.5rem 0.95rem; border: 1px solid transparent; border-radius: 4px; }
+.pill-row > .btn { transition: color 0.2s; }
+.pill-row.pill-on > .btn { background: transparent; border-color: transparent; opacity: 1; }
+.pill-row.pill-on > .btn:not(.is-lit) { color: rgb(var(--g500)); }
+.pill-row > .arrow-link.is-lit, .pill-row > .arrow-link.is-lit:hover { color: rgb(var(--bg)); }
+.pill-row-fill { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 4px; background: rgb(var(--ink)); pointer-events: none; opacity: 0; }
+.pill-row.pill-on > .pill-row-fill { opacity: 1; }
+.pill-row-fill.is-sliding { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { .pill-row-fill.is-sliding { transition-duration: 0.01s; } }
+
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; }
 .stats > div { background: rgb(var(--surface)); border: 1px solid rgb(var(--g200)); border-radius: var(--r); padding: 1rem 1.1rem; }
 
@@ -293,10 +306,6 @@ a.badge:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 4
 .contact-line em { font-style: normal; color: rgb(var(--g500)); font-weight: 400; }
 .mail-big { font-size: clamp(1.1rem, 3vw, 1.35rem); font-weight: 500; border-bottom: 1px solid rgb(var(--g300)); padding-bottom: 1px; transition: border-color 0.2s; word-break: break-all; }
 .mail-big:hover { border-color: rgb(var(--ink)); }
-/* contact form inputs (EmailJS form in ContactForm.tsx) */
-.field { width: 100%; background: transparent; color: rgb(var(--ink)); border: 1px solid rgb(var(--g300)); border-radius: var(--r); padding: 0.65rem 0.8rem; font: inherit; font-size: 15px; transition: border-color 0.2s; }
-.field:focus { outline: none; border-color: rgb(var(--ink)); }
-.field::placeholder { color: rgb(var(--g500)); }
 
 /* ---------- modal ---------- */
 .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgb(10 10 10 / 0.45); display: flex; align-items: center; justify-content: center; padding: 1rem; animation: fadeIn 0.2s ease-out; }

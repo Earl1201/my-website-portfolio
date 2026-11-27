@@ -20,7 +20,7 @@ React + TypeScript + Tailwind portfolio (based on Ebeb123/Aebriam-Portfolio, use
 - **GitHub projects**: public repos of `Earl1201` with the `portfolio` topic appear automatically (`src/lib/github.ts`; config in `src/content/github.config.json`; build-time snapshot via `scripts/fetch-github.mjs`).
 - **Serverless**: `api/github.js` (repo stats) and `api/credly.js` (Credly badges) are Vercel functions.
 - **Screenshots**: `.github/workflows/project-shots.yml` runs `scripts/snap-projects.mjs` hourly and commits new images, so `git pull` before pushing.
-- **Contact form**: EmailJS in `src/components/minimal/ContactForm.tsx`; IDs come from `VITE_EMAILJS_*` env vars (`.env` locally, Vercel env vars in production). The CSP in `vercel.json` must allow any new external host the browser calls.
+- **Contact**: email card with Copy address + Send email (Gmail compose via `emailComposeUrl` in `src/lib/utils.ts`). The CSP in `vercel.json` must allow any new external host the browser calls.
 - **Styles**: design tokens and classes in `src/index.css`; Tailwind utilities in components.
 - **Routing**: React Router; `vercel.json` rewrites non-`/api` paths to `index.html`. Base path is `/`.
 - See `HOW_TO_EDIT.md` for the day-to-day editing guide.

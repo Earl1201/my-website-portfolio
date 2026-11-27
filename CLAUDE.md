@@ -14,7 +14,7 @@ npm run shots      # Retake project card screenshots (needs Playwright browsers)
 
 ## Architecture
 
-React + TypeScript + Tailwind portfolio (based on Ebeb123/Aebriam-Portfolio, used with permission), hosted on Vercel at `https://my-website-portfolio-gamma-green.vercel.app/`.
+React + TypeScript + Tailwind portfolio (based on Ebeb123/Aebriam-Portfolio, used with permission), hosted on Vercel at `https://earlbrianbaclohan.vercel.app/`.
 
 - **Content**: almost everything comes from `src/content/siteContent.ts`. Edit content there, not in components.
 - **GitHub projects**: public repos of `Earl1201` with the `portfolio` topic appear automatically (`src/lib/github.ts`; config in `src/content/github.config.json`; build-time snapshot via `scripts/fetch-github.mjs`).

@@ -19,7 +19,7 @@ export const siteContent: SiteContent = {
     photo: profile1,
     photoDark: profileDark,
     cardLabel: 'UCLM · BSIT',
-    resumeUrl: '/resume.html',
+    resumeUrl: '/Earl_Brian_Baclohan_CV.pdf', // Word copy for download: /Earl_Brian_Baclohan_CV.docx
     // Line under your name on the link preview (Messenger / Facebook / LinkedIn) and in Google.
     // {role} = the first item in "roles" above, so changing that role updates the preview too.
     previewTagline: '{role}. Web developer with an AI-forward mindset.',

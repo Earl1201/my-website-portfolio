@@ -54,7 +54,7 @@ const ProjectCard = ({ p, onPreview, onPhone }: { p: ProjectCardData; onPreview?
       {p.liveUrl && p.kind === 'Mobile app' && onPhone ? (
         <button type="button" className="btn" onClick={() => onPhone(p)}>Try it</button>
       ) : p.liveUrl ? (
-        <a href={p.liveUrl} target="_blank" rel="noreferrer" className="btn">Open demo ↗</a>
+        <a href={p.liveUrl} target="_blank" rel="noreferrer" className="btn">{p.isDemo ? 'Open demo ↗' : 'Visit site ↗'}</a>
       ) : null}
       {!p.liveUrl && p.previewSlug && onPreview && (
         <button type="button" className="btn" onClick={() => onPreview(p.previewSlug!)}>Preview</button>

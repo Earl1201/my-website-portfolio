@@ -162,8 +162,10 @@ export const siteContent: SiteContent = {
         { title: 'Goals, Debts & Reports', description: 'Savings goals, debts with percent paid, and spending reports.', icon: 'message' },
       ],
       highlights: ['Quick-add button for new expenses.', 'Light and dark mode.'],
-      // Left empty on purpose until confirmed: the live app shows real household data.
-      preview: { liveUrl: '', video: '', images: [] },
+      isDemo: true, // button says "Open demo"
+      preview: { liveUrl: 'https://script.google.com/macros/s/AKfycbw2yabQ08PeP9EStA76XVnLW8xWc1s0t5Vz8tk49UzRvdakEK56LlR43MXcIN06vcKD9w/exec', video: '', images: [] },
+      // hand-made screenshot with SAMPLE figures (real data replaced before capture; not auto-retaken)
+      image: '/projects/home-expense.jpg',
     },
   ],
   experience: [

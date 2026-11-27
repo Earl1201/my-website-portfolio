@@ -14,9 +14,9 @@
   "overrides": {
     "notetaker-ai": {
       "title": "NoteTaker AI",
-      "description": "An AI-powered note-taking web app.",
+      "description": "Paste or snap a photo of your notes and AI turns them into a summary, a quiz or flashcards.",
       "slug": "notetaker-ai",
-      "liveUrl": ""
+      "liveUrl": "https://notetaker-ai-seven.vercel.app/"
     },
     "my-react-app": {
       "title": "NeighborHub",

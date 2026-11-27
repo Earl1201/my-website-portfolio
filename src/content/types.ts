@@ -29,6 +29,8 @@ export type ProjectData = {
   kind?: string;
   /** Shown on the card, e.g. '2026' (default: 'Ongoing') */
   year?: string;
+  /** true = the live link is a demo copy with sample data ("Open demo"); otherwise "Visit site" */
+  isDemo?: boolean;
   icon: string;
   technologies: string[];
   githubUrl: string;

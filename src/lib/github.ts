@@ -23,6 +23,8 @@ export type RepoOverride = {
   shotUrl?: string;
   /** Demo link used instead of the repo's Website link; "" hides the demo button (e.g. dead link) */
   liveUrl?: string;
+  /** true = the live link is a demo with sample data ("Open demo"); otherwise "Visit site" */
+  isDemo?: boolean;
   /** Background color behind the phone frame in mobile-app screenshots */
   shotBg?: string;
   /** Video shown on the case-study page instead of the screenshot (file goes in public/projects) */

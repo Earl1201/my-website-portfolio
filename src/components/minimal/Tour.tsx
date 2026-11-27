@@ -58,7 +58,7 @@ const Tour = () => {
       hops: ['[data-tour="github"]', '[data-tour="facebook"]', '[data-tour="email"]'],
     },
     { target: '#about .facts', text: 'Here are some quick facts about me', anchor: 'tl' },
-    { target: '#projects .fan-item.is-active .pcard', text: 'Here are some of my projects. Each has a live DEMO.', anchor: 'tl' },
+    { target: '#projects .fan-item.is-active .pcard', text: 'Here are some of my projects. Most are live, so you can open and try them.', anchor: 'tl' },
     { target: '#experience .tl-item', text: 'Work experience.', anchor: 'tl' },
     { target: '#contact .card', text: 'Here is my Contacts.', anchor: 'tl' },
   ];

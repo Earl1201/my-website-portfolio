@@ -21,6 +21,7 @@ export type ProjectCardData = {
   detailsTo?: string; // internal case-study page
   repoUrl?: string;
   liveUrl?: string;
+  isDemo?: boolean; // live link is a demo copy with sample data → "Open demo", otherwise "Visit site"
   previewSlug?: string; // opens the preview modal
   year?: string;
 };
@@ -99,6 +100,7 @@ export const useProjects = () => {
     detailsTo: `/projects/${p.slug}`,
     repoUrl: p.githubUrl || undefined,
     liveUrl: p.preview.liveUrl || undefined,
+    isDemo: p.isDemo,
     previewSlug: hasPreview(p.preview) ? p.slug : undefined,
   }));
 
@@ -119,6 +121,7 @@ export const useProjects = () => {
         ? REPO_LOGO_PATHS.map((p) => `https://raw.githubusercontent.com/${r.fullName}/${r.defaultBranch || 'main'}/${p}`)
         : [],
       liveUrl: live,
+      isDemo: o.isDemo,
       image,
       // New project with no screenshot set? Use portfolio-screenshot.png from the repo,
       // or take a live screenshot of its demo link automatically.

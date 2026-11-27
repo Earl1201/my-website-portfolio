@@ -101,9 +101,9 @@ const ProjectPage = () => {
               {isMobile ? (
                 <button type="button" className="btn" onClick={() => setPhoneOpen(true)}>Try it</button>
               ) : (
-                <a href={card.liveUrl} target="_blank" rel="noreferrer" className="btn">Open demo ↗</a>
+                <a href={card.liveUrl} target="_blank" rel="noreferrer" className="btn">{card.isDemo ? 'Open demo ↗' : 'Visit site ↗'}</a>
               )}
-              <span className="micro">Live demo with sample data</span>
+              {card.isDemo && <span className="micro">Live demo</span>}
             </div>
           )}
         </header>

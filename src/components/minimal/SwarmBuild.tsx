@@ -26,6 +26,7 @@ const RULES: Rule[] = [
   // intro
   { sel: '.hero-photo .frame', kind: 'box' },
   { sel: '.hero-photo img', kind: 'img' },
+  { sel: '.profile-card-hint', kind: 'text' }, // "swipe to flip" waits for the build too
   { sel: '.hero-kicker', kind: 'text' },
   { sel: '.hero-name', kind: 'text' },
   { sel: '#about p', kind: 'text' },
@@ -240,10 +241,25 @@ function createSwarm(onMode: (building: boolean) => void) {
   };
 
   /* ---------- tasks ---------- */
-  const settle = (t: Task) => {
+  const settle = (t: Task, revealDelayMs?: number) => {
+    const wasHidden = t.el.hasAttribute(PEND);
     t.el.removeAttribute(PEND);
     t.el.style.clipPath = '';
     t.state = 2;
+    // "Skip animation": parts not drawn yet fade in (staggered) instead of popping in
+    // (the build never runs with reduced motion on, so no extra check is needed here)
+    if (wasHidden && revealDelayMs !== undefined) {
+      const el = t.el;
+      el.style.animationDelay = `${revealDelayMs}ms`;
+      el.classList.add('sw-reveal');
+      const done = (e: AnimationEvent) => {
+        if (e.target !== el) return; // ignore children's animations bubbling up
+        el.classList.remove('sw-reveal');
+        el.style.animationDelay = '';
+        el.removeEventListener('animationend', done);
+      };
+      el.addEventListener('animationend', done);
+    }
   };
   const scanDom = () => {
     const known = new Map(tasks.map((t) => [t.el, t]));
@@ -445,7 +461,13 @@ function createSwarm(onMode: (building: boolean) => void) {
     listen(false);
     layer?.remove();
     layer = null;
-    tasks.forEach(settle);
+    if (notifyUi) {
+      // stagger in page order, capped so the last parts don't wait too long
+      let revealIndex = 0;
+      tasks.forEach((t) => settle(t, t.el.hasAttribute(PEND) ? Math.min(revealIndex++ * 8, 400) : 0));
+    } else {
+      tasks.forEach((t) => settle(t));
+    }
     swarmBus.running = false;
     swarmBus.notify();
     window.dispatchEvent(new Event('swarm:end'));

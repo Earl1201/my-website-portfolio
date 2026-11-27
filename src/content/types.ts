@@ -25,6 +25,10 @@ export type ProjectData = {
   slug: string;
   title: string;
   summary: string;
+  /** Label on the card, e.g. 'Capstone', 'Web app' (default: 'Capstone') */
+  kind?: string;
+  /** Shown on the card, e.g. '2026' (default: 'Ongoing') */
+  year?: string;
   icon: string;
   technologies: string[];
   githubUrl: string;

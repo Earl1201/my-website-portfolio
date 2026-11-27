@@ -91,9 +91,9 @@ export const useProjects = () => {
     key: `p-${p.slug}`,
     title: p.title,
     summary: p.summary,
-    kind: 'Capstone',
+    kind: p.kind ?? 'Capstone',
     tags: p.technologies.slice(0, 3),
-    year: 'Ongoing',
+    year: p.year ?? 'Ongoing',
     logo: resolveImage(p.icon) || undefined,
     image: p.image || undefined,
     detailsTo: `/projects/${p.slug}`,
@@ -106,7 +106,8 @@ export const useProjects = () => {
     const o = gh.overrides?.[r.name] ?? {};
     const topics = r.topics.filter((t) => !['mobile-app', 'react-native', 'school-project'].includes(t.toLowerCase()));
     const lang = r.languages[0]?.name;
-    const live = httpUrl(r.homepage);
+    // "liveUrl" in the override replaces the repo's Website link ("" hides a dead link)
+    const live = httpUrl(o.liveUrl ?? r.homepage);
     const image = repoImage(r.name);
     return {
       key: `gh-${r.name}`,

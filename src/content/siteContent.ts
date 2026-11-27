@@ -92,6 +92,56 @@ export const siteContent: SiteContent = {
         ],
       },
     },
+    {
+      slug: 'sunpick-club',
+      title: 'SunPick Pickle Club',
+      kind: 'Web app',
+      year: '2026',
+      summary: 'Club app for a pickleball group: player logins, live matches, ratings, rankings, singles and doubles titles, tournaments and achievements.',
+      icon: '',
+      technologies: ['Google Apps Script', 'JavaScript', 'HTML / CSS'],
+      githubUrl: '', // no public repo
+      overview: [
+        'SunPick is a web app for a local pickleball club. Players log in by picking their name and entering a 4-digit PIN, or browse as a guest.',
+        'It tracks every match, updates player ratings, keeps singles and doubles title holders with their defenses, and awards achievements like Hat Trick and Rising Star.',
+      ],
+      features: [
+        { title: 'PIN Login & Guest Mode', description: 'Players pick their name and enter a 4-digit PIN; guests can browse; admins have their own login.', icon: 'gauge' },
+        { title: 'Ratings & Rankings', description: 'Each match result updates player ratings and the club rankings.', icon: 'gauge' },
+        { title: 'Title Belts', description: 'Singles and doubles titles with defense counts; the winners of the next match claim a vacant title.', icon: 'message' },
+        { title: 'Live, History & Tournaments', description: 'Live matches, full match history, tournaments and a locker room for the club.', icon: 'message' },
+      ],
+      highlights: [
+        'Achievements awarded automatically (e.g. Kitchen Fire, Hat Trick, Rising Star).',
+        'Light and dark mode, plus a QR code to share the app.',
+      ],
+      preview: { liveUrl: 'https://script.google.com/macros/s/AKfycbwPEyrro77CcXT9nZ49YtnE7jICtsxLHESwk4IOdgR-McKnRZDB4CylnuKjQH-_Z4rrqA/exec', video: '', images: [] },
+      // hand-made screenshot with member names/photos blurred (not auto-retaken)
+      image: '/projects/sunpick.jpg',
+    },
+    {
+      slug: 'home-expense-tracker',
+      title: 'Home Expense Tracker',
+      kind: 'Web app',
+      year: '2026',
+      summary: 'Family budget manager: expenses, budgets per category, bills due, savings goals and debts on one dashboard.',
+      icon: '',
+      technologies: ['Google Apps Script', 'JavaScript', 'HTML / CSS'],
+      githubUrl: '', // private repo
+      overview: [
+        'Home Expense Tracker is a family budget manager built on Google Apps Script. It shows total expenses and net balance for any month or year at a glance.',
+        'Each spending category has its own budget with a progress bar, bills show whether they are due soon or overdue, and goals and debts are tracked until they are paid off.',
+      ],
+      features: [
+        { title: 'Dashboard', description: 'Expenses and net balance, filterable by month and year.', icon: 'gauge' },
+        { title: 'Category Budgets', description: 'Budget limits per category (groceries, utilities, transport and more) with usage bars.', icon: 'gauge' },
+        { title: 'Bills Due', description: 'Monthly bills with due days and "due soon" / "overdue" status.', icon: 'message' },
+        { title: 'Goals, Debts & Reports', description: 'Savings goals, debts with percent paid, and spending reports.', icon: 'message' },
+      ],
+      highlights: ['Quick-add button for new expenses.', 'Light and dark mode.'],
+      // Left empty on purpose until confirmed: the live app shows real household data.
+      preview: { liveUrl: '', video: '', images: [] },
+    },
   ],
   experience: [
     {
@@ -123,11 +173,11 @@ export const siteContent: SiteContent = {
     },
     {
       title: 'Web Developer — Satin Fuzz Flora',
-      company: 'Business website for a local plant and flower shop',
+      company: 'Online ordering site for a handcrafted flower bouquet business',
       location: 'Cebu',
       period: '2026',
       description: [
-        'Built and launched the shop\'s website with a product catalog and order management on Google Apps Script.',
+        'Built and launched an ordering site on Google Apps Script for fuzzy wire and satin ribbon bouquets: flower catalog, order tracking, reviews, dark mode and a senior-friendly mode.',
       ],
     },
   ],

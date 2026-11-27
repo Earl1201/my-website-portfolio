@@ -1,5 +1,6 @@
 // Loads your portfolio repos straight from GitHub (public API, no token).
-// A repo is shown when it has the topic set in src/content/github.config.json (default: "portfolio").
+// A repo is shown when it has the topic set in src/content/github.config.json (default: "portfolio"),
+// or when its name is in that file's "include" list.
 import type { CaseStudy, GithubRepoInfo } from '../content/types';
 import config from '../content/github.config.json';
 import snapshot from '../content/github-snapshot.json';
@@ -20,6 +21,8 @@ export type RepoOverride = {
   autoShot?: boolean;
   /** Page the auto screenshot opens instead of the repo's Website link */
   shotUrl?: string;
+  /** Demo link used instead of the repo's Website link; "" hides the demo button (e.g. dead link) */
+  liveUrl?: string;
   /** Background color behind the phone frame in mobile-app screenshots */
   shotBg?: string;
   /** Video shown on the case-study page instead of the screenshot (file goes in public/projects) */
@@ -29,6 +32,8 @@ export type RepoOverride = {
 export type GithubConfig = {
   username: string;
   topic: string;
+  /** Repos always shown, even without the topic (exact GitHub names). */
+  include?: string[];
   position: 'before' | 'after';
   showTopics: boolean;
   order: string[];
@@ -94,7 +99,11 @@ export const fetchPortfolioRepos = async (cfg: GithubConfig = githubConfig): Pro
     throw err;
   }
   const topic = cfg.topic.toLowerCase();
-  const picked = list.filter((r) => (r.topics ?? []).map((t: string) => t.toLowerCase()).includes(topic));
+  const included = (cfg.include ?? []).map((n) => n.toLowerCase());
+  // shown if tagged with the topic OR listed in "include"
+  const picked = list.filter(
+    (r) => (r.topics ?? []).map((t: string) => t.toLowerCase()).includes(topic) || included.includes(String(r.name).toLowerCase()),
+  );
 
   const repos = await Promise.all(
     picked.map(async (r) => {

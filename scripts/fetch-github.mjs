@@ -21,7 +21,9 @@ try {
   if (!cfg.username) throw new Error('no username in github.config.json');
   const list = await getJson(`${API}/users/${encodeURIComponent(cfg.username)}/repos?per_page=100&sort=pushed`);
   const topic = String(cfg.topic || 'portfolio').toLowerCase();
-  const picked = list.filter((r) => (r.topics || []).map((t) => t.toLowerCase()).includes(topic));
+  const included = (cfg.include || []).map((n) => n.toLowerCase());
+  // shown if tagged with the topic OR listed in "include" in github.config.json
+  const picked = list.filter((r) => (r.topics || []).map((t) => t.toLowerCase()).includes(topic) || included.includes(r.name.toLowerCase()));
   const repos = [];
   for (const r of picked) {
     let languages = [];

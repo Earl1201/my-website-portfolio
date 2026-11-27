@@ -28,6 +28,7 @@ if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITH
 const res = await fetch(`https://api.github.com/users/${encodeURIComponent(cfg.username)}/repos?per_page=100&sort=pushed`, { headers });
 if (!res.ok) throw new Error(`GitHub ${res.status}`);
 const topic = String(cfg.topic || 'portfolio').toLowerCase();
+const included = (cfg.include || []).map((n) => n.toLowerCase()); // repos shown even without the topic
 
 const isMobile = (r, o) => {
   if (o.kind) return o.kind === 'Mobile app';
@@ -37,7 +38,9 @@ const isMobile = (r, o) => {
 };
 
 const todo = (await res.json())
-  .filter((r) => (r.topics || []).map((t) => t.toLowerCase()).includes(topic) && /^https?:\/\//.test(r.homepage || ''))
+  // the demo link: override "liveUrl" wins over the repo's Website field
+  .map((r) => ({ ...r, homepage: cfg.overrides?.[r.name]?.liveUrl ?? r.homepage }))
+  .filter((r) => ((r.topics || []).map((t) => t.toLowerCase()).includes(topic) || included.includes(r.name.toLowerCase())) && /^https?:\/\//.test(r.homepage || ''))
   .filter((r) => !only || r.name.toLowerCase() === only.toLowerCase())
   .map((r) => {
     const o = cfg.overrides?.[r.name] ?? {};

@@ -5,7 +5,6 @@ import { DarkModeProvider } from './contexts/DarkModeContext'
 import Sidebar from './components/minimal/Sidebar'
 import Home from './pages/Home'
 import Tour from './components/minimal/Tour'
-import SwarmBuild from './components/minimal/SwarmBuild'
 
 const ProjectPage = lazy(() => import('./pages/projects/ProjectPage'))
 const AllProjects = lazy(() => import('./pages/AllProjects'))
@@ -28,9 +27,8 @@ function App() {
             </Routes>
           </Suspense>
         </main>
-        {/* bottom pills: "Skip animation" / "Replay build" and the tour's own pill */}
+        {/* bottom pill: the tour's "Take the tour again" */}
         <div className="pill-dock">
-          <SwarmBuild />
           <Tour />
         </div>
       </ContentProvider>

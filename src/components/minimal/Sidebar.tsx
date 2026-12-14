@@ -77,7 +77,7 @@ const Sidebar = () => {
   const external = (
     <div className="flex flex-col">
       {profile.resumeUrl && (
-        <a className="nav-item" href={profile.resumeUrl} target="_blank" rel="noreferrer">Resume ↗</a>
+        <a className="nav-item" href={profile.resumeUrl} target="_blank" rel="noreferrer">CV ↗</a>
       )}
       {contact.github && (
         <a className="nav-item" href={contact.github} target="_blank" rel="noreferrer">GitHub ↗</a>

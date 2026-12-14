@@ -110,7 +110,7 @@ const Home = () => {
 
         <HoverPillRow style={fadeUp(5).style} className="fade-up mt-6 flex flex-wrap items-center gap-y-3" data-tour="socials">
           {profile.resumeUrl && (
-            <a href={profile.resumeUrl} target="_blank" rel="noreferrer" className="btn" data-tour="resume">Resume ↗</a>
+            <a href={profile.resumeUrl} target="_blank" rel="noreferrer" className="btn" data-tour="resume">CV ↗</a>
           )}
           {contact.github && (
             <a href={contact.github} target="_blank" rel="noreferrer" className="arrow-link lower" data-tour="github">GitHub <span className="arr">↗</span></a>

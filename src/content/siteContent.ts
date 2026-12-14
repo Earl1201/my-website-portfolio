@@ -54,7 +54,7 @@ export const siteContent: SiteContent = {
       // no `year` on purpose: the card shows "Ongoing" while the project is still being built
       summary: 'Group trip wallet for barkada and family: log shared expenses, see who owes who as it happens, and settle up by GCash, Maya, bank or cash.',
       icon: '',
-      technologies: ['Next.js', 'Supabase', 'Vercel'],
+      technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Vercel'],
       githubUrl: '', // no public repo
       overview: [
         'TravelPay keeps the money on a group trip friendly. The host creates a trip, the barkada or family joins by scanning a QR invite, and everyone logs what they paid as the trip goes.',

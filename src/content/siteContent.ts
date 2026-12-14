@@ -48,6 +48,33 @@ export const siteContent: SiteContent = {
   },
   projects: [
     {
+      slug: 'travelpay',
+      title: 'TravelPay',
+      kind: 'Web app',
+      // no `year` on purpose: the card shows "Ongoing" while the project is still being built
+      summary: 'Group trip wallet for barkada and family: log shared expenses, see who owes who as it happens, and settle up by GCash, Maya, bank or cash.',
+      icon: '',
+      technologies: ['Next.js', 'Supabase', 'Vercel'],
+      githubUrl: '', // no public repo
+      overview: [
+        'TravelPay keeps the money on a group trip friendly. The host creates a trip, the barkada or family joins by scanning a QR invite, and everyone logs what they paid as the trip goes.',
+        'It works out who owes who in real time, suggests the fewest payments to square up, and lets members record how they paid each other back with proof. TravelPay never moves real money; it keeps the receipts. Still in active development.',
+      ],
+      features: [
+        { title: 'Split It Your Way', description: 'Split each shared cost equally, by exact amounts or by shares.', icon: 'gauge' },
+        { title: 'Who Owes Who, Live', description: 'Balances update as expenses are added, and Settle shows the fewest payments to square up.', icon: 'gauge' },
+        { title: 'Settle with Proof', description: 'Record payments by GCash, Maya, bank or cash with a receipt; the other person confirms it.', icon: 'message' },
+        { title: 'Personal Budget & Privacy', description: 'Set your own spending limit; personal expenses stay visible only to you.', icon: 'message' },
+      ],
+      highlights: [
+        'Amounts are stored exactly to the centavo, with no rounding.',
+        'Trip roles (host, co-host, members), QR invites, a trip map, activity feed and insights.',
+        'English and Tagalog, with an interactive landing page that walks through a sample trip.',
+      ],
+      preview: { liveUrl: 'https://travel-pay.vercel.app/', video: '', images: [] },
+      image: '/projects/travelpay.jpg', // hand-made screenshot (not auto-retaken)
+    },
+    {
       slug: 'intervai',
       title: 'IntervAI',
       summary: 'AI interview coaching web app that scores your answer, your voice and your face separately and coaches you after every session — our capstone project at UCLM.',

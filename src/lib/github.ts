@@ -29,6 +29,8 @@ export type RepoOverride = {
   shotBg?: string;
   /** Video shown on the case-study page instead of the screenshot (file goes in public/projects) */
   video?: string;
+  /** Place this card at a fixed spot among all projects (1 = first). Without it, the card follows "position". */
+  position?: number;
 };
 
 export type GithubConfig = {

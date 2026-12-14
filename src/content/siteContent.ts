@@ -121,33 +121,6 @@ export const siteContent: SiteContent = {
       },
     },
     {
-      slug: 'sunpick-club',
-      title: 'SunPick Pickle Club',
-      kind: 'Web app',
-      year: '2026',
-      summary: 'Club app for a pickleball group: player logins, live matches, ratings, rankings, singles and doubles titles, tournaments and achievements.',
-      icon: '',
-      technologies: ['Google Apps Script', 'JavaScript', 'HTML / CSS'],
-      githubUrl: '', // no public repo
-      overview: [
-        'SunPick is a web app for a local pickleball club. Players log in by picking their name and entering a 4-digit PIN, or browse as a guest.',
-        'It tracks every match, updates player ratings, keeps singles and doubles title holders with their defenses, and awards achievements like Hat Trick and Rising Star.',
-      ],
-      features: [
-        { title: 'PIN Login & Guest Mode', description: 'Players pick their name and enter a 4-digit PIN; guests can browse; admins have their own login.', icon: 'gauge' },
-        { title: 'Ratings & Rankings', description: 'Each match result updates player ratings and the club rankings.', icon: 'gauge' },
-        { title: 'Title Belts', description: 'Singles and doubles titles with defense counts; the winners of the next match claim a vacant title.', icon: 'message' },
-        { title: 'Live, History & Tournaments', description: 'Live matches, full match history, tournaments and a locker room for the club.', icon: 'message' },
-      ],
-      highlights: [
-        'Achievements awarded automatically (e.g. Kitchen Fire, Hat Trick, Rising Star).',
-        'Light and dark mode, plus a QR code to share the app.',
-      ],
-      preview: { liveUrl: 'https://script.google.com/macros/s/AKfycbwPEyrro77CcXT9nZ49YtnE7jICtsxLHESwk4IOdgR-McKnRZDB4CylnuKjQH-_Z4rrqA/exec', video: '', images: [] },
-      // hand-made screenshot with member names/photos blurred (not auto-retaken)
-      image: '/projects/sunpick.jpg',
-    },
-    {
       slug: 'satin-fuzz-flora',
       title: 'SatinFuzz Flora',
       kind: 'Web app',
@@ -195,8 +168,45 @@ export const siteContent: SiteContent = {
       // hand-made screenshot with SAMPLE figures (real data replaced before capture; not auto-retaken)
       image: '/projects/home-expense.jpg',
     },
+    {
+      slug: 'sunpick-club',
+      title: 'SunPick Pickle Club',
+      kind: 'Web app',
+      year: '2026',
+      summary: 'Club app for a pickleball group: player logins, live matches, ratings, rankings, singles and doubles titles, tournaments and achievements.',
+      icon: '',
+      technologies: ['Google Apps Script', 'JavaScript', 'HTML / CSS'],
+      githubUrl: '', // no public repo
+      overview: [
+        'SunPick is a web app for a local pickleball club. Players log in by picking their name and entering a 4-digit PIN, or browse as a guest.',
+        'It tracks every match, updates player ratings, keeps singles and doubles title holders with their defenses, and awards achievements like Hat Trick and Rising Star.',
+      ],
+      features: [
+        { title: 'PIN Login & Guest Mode', description: 'Players pick their name and enter a 4-digit PIN; guests can browse; admins have their own login.', icon: 'gauge' },
+        { title: 'Ratings & Rankings', description: 'Each match result updates player ratings and the club rankings.', icon: 'gauge' },
+        { title: 'Title Belts', description: 'Singles and doubles titles with defense counts; the winners of the next match claim a vacant title.', icon: 'message' },
+        { title: 'Live, History & Tournaments', description: 'Live matches, full match history, tournaments and a locker room for the club.', icon: 'message' },
+      ],
+      highlights: [
+        'Achievements awarded automatically (e.g. Kitchen Fire, Hat Trick, Rising Star).',
+        'Light and dark mode, plus a QR code to share the app.',
+      ],
+      preview: { liveUrl: 'https://script.google.com/macros/s/AKfycbwPEyrro77CcXT9nZ49YtnE7jICtsxLHESwk4IOdgR-McKnRZDB4CylnuKjQH-_Z4rrqA/exec', video: '', images: [] },
+      // hand-made screenshot with member names/photos blurred (not auto-retaken)
+      image: '/projects/sunpick.jpg',
+    },
   ],
   experience: [
+    {
+      title: 'Full-Stack Developer — TravelPay',
+      company: 'Two-person team project · sole developer',
+      location: 'Cebu',
+      period: '2026 - Present',
+      description: [
+        'Build a group trip wallet where families and barkadas log shared expenses, see who owes who in real time and settle up by GCash, Maya, bank or cash with proof of payment.',
+        'Built with Next.js, TypeScript, Tailwind CSS and Supabase, deployed on Vercel; English and Tagalog.',
+      ],
+    },
     {
       title: 'Full-Stack Developer — IntervAI',
       company: 'Team project · UCLM capstone',

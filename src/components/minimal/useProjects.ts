@@ -136,5 +136,17 @@ export const useProjects = () => {
     };
   });
 
-  return gh.position === 'before' ? [...fromGithub, ...manual] : [...manual, ...fromGithub];
+  // GitHub cards with an override "position" go to that exact spot; the rest follow gh.position.
+  const placedRepos = repos
+    .map((r, i) => ({ card: fromGithub[i], spot: gh.overrides?.[r.name]?.position }))
+    .filter((p): p is { card: ProjectCardData; spot: number } => typeof p.spot === 'number')
+    .sort((a, b) => a.spot - b.spot);
+  const unplaced = fromGithub.filter((card) => !placedRepos.some((p) => p.card === card));
+  const allCards = gh.position === 'before' ? [...unplaced, ...manual] : [...manual, ...unplaced];
+  // insert lowest spot first so earlier inserts don't shift later ones
+  for (const { card, spot } of placedRepos) {
+    const index = Math.min(Math.max(spot - 1, 0), allCards.length);
+    allCards.splice(index, 0, card);
+  }
+  return allCards;
 };

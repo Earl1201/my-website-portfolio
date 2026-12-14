@@ -16,12 +16,14 @@
       "title": "NoteTaker AI",
       "description": "Paste or snap a photo of your notes and AI turns them into a summary, a quiz or flashcards.",
       "slug": "notetaker-ai",
-      "liveUrl": "https://notetaker-ai-seven.vercel.app/"
+      "liveUrl": "https://notetaker-ai-seven.vercel.app/",
+      "position": 6
     },
     "my-react-app": {
       "title": "NeighborHub",
       "description": "A local community marketplace where neighbors buy and sell items, offer services, message each other and place orders. Includes an admin dashboard with analytics.",
-      "slug": "neighborhub"
+      "slug": "neighborhub",
+      "position": 5
     }
   }
 }

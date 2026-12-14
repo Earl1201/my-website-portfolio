@@ -167,8 +167,9 @@ const Home = () => {
       {experience.length > 0 && (
         <Section id="experience" title="Experience">
           <div className="timeline">
-            {experience.map((e, i) => (
-              <div key={e.title + e.company} className={`tl-item${i === 0 ? ' now' : ''}`}>
+            {experience.map((e) => (
+              // filled blue marker on every role that is still ongoing ("2026 - Present")
+              <div key={e.title + e.company} className={`tl-item${/present/i.test(e.period) ? ' now' : ''}`}>
                 <div className="tl-head">
                   <span className="tl-title">{e.title}</span>
                   <span className="tl-when">{e.period.replace(' - ', ' – ')}</span>
